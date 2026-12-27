@@ -8,8 +8,8 @@ This is a portfolio project. It is not a commercial product and has no paid plan
 
 ## Status
 
-Version 1 is in progress. The current stage is the foundation: repositories, documentation,
-application skeleton and continuous integration.
+Version 1 is in progress. The foundation is ready. The current stage adds accounts, organisations,
+roles and the demo.
 
 ## Contents
 
@@ -26,6 +26,7 @@ application skeleton and continuous integration.
 | [ADR 0001](docs/adr/0001-modular-monolith.md) | Build a modular monolith |
 | [ADR 0002](docs/adr/0002-postgresql-tenant-isolation.md) | Isolate organisations in PostgreSQL with two layers |
 | [ADR 0003](docs/adr/0003-demo-as-temporary-organisation.md) | Treat a demo as a temporary organisation |
+| [ADR 0004](docs/adr/0004-sign-in-and-sessions.md) | Use cookie sessions and read roles from the database |
 
 ## About this repository
 
