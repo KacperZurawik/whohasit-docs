@@ -1,6 +1,6 @@
 # ADR 0003: Treat a demo as a temporary organisation
 
-- Status: accepted, except the backup method, which is proposed
+- Status: accepted
 - Date: 2026-12-27
 
 ## Context
@@ -21,16 +21,22 @@ A demo is an ordinary organisation with a kind (`guest demo` or `account demo`) 
 - The server rejects requests to an expired demo immediately. A background job then deletes its data, and
   for a demo account also the user account and email address.
 - Demo-only features, such as the role switcher, check the kind of organisation on the server.
+- Registration always creates a demo. Version 1 has no permanent organisations.
+- People in the sample company are members without accounts, so nobody can sign in as them.
+- Administrators cannot invite real people by email, which would invite spam.
 - Application notifications go to a demo inbox stored in the database, never to a real address.
 
 Deleting expired demos is the one exception to the rule that equipment is retired and not deleted.
 
-### Backups (proposed)
+### Backups
 
-Demo data must stay out of backups, yet it shares tables with other data. The proposal is a separate
+Demo data must stay out of backups. In version 1 every organisation is a demo, so there is no organisation
+data to back up.
+
+Permanent organisations would share tables with demos and need a solution. The first candidate is a separate
 backup role with a Row-Level Security policy that hides demo organisations, used with the
-`--enable-row-security` option of `pg_dump`. A restore test must confirm this before production
-deployment. The fallback is a separate database for demos.
+`--enable-row-security` option of `pg_dump` and confirmed by a restore test. The fallback is a separate
+database for demos.
 
 ## Consequences
 

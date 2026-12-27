@@ -61,6 +61,8 @@ Nothing is saved to the register before confirmation.
 | Data | Own copy of a sample company | Same as guest, plus import and full export |
 | Deletion | 24 hours after start | 7 days after registration, together with the account and email address |
 
+- Registration always creates a demo account. Permanent organisations are not part of version 1.
+- The sample company includes employees who have no accounts. Real people cannot be invited by email.
 - A guest can create an account and keep the changes made so far.
 - A bar shows the remaining time and links to a "How does it work?" note.
 - The demo offers a role switcher, a reset to the initial data and an "Open on your phone" QR code.

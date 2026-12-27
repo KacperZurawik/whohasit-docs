@@ -28,7 +28,8 @@ The reference is OWASP ASVS 5.0, level 1.
 - Automated tests try to read and change another organisation's data and to exceed the
   permissions of a role.
 - Sign-in and registration attempts are rate limited.
-- The application has CSRF protection, security headers and optional two-factor authentication.
+- The application has CSRF protection and security headers.
+- Two-factor authentication is optional for users and is ready before the first deployment to a server.
 - Import enforces size limits and protects against ZIP bombs and spreadsheet formulas.
 - Secrets are kept outside the repositories.
 - Continuous integration scans dependencies, secrets and licences.

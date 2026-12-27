@@ -28,6 +28,11 @@ Details that make the second layer effective:
   transaction.
 - **A missing organisation means no rows.** If the setting is absent, policies match nothing.
 - **Writes are checked too.** Policies cover inserted and updated rows, not only rows being read.
+- **Relations include the organisation.** PostgreSQL checks foreign keys without applying RLS, so a plain
+  reference could point at another organisation's record. References between business tables therefore use
+  `OrganisationId` together with the identifier.
+- **Access is granted table by table.** A migration grants the application role access and adds the policy in
+  one step. A table that was forgotten is unreachable instead of unprotected.
 
 Automated tests run against a real PostgreSQL server and try to read and change another organisation's
 data, including with the EF Core filter turned off.

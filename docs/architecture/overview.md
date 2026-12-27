@@ -37,7 +37,7 @@ flowchart LR
 
 | Area | Choice |
 | --- | --- |
-| Backend | ASP.NET Core on .NET 10, EF Core 10 |
+| Backend | ASP.NET Core on .NET 10 with Minimal APIs, EF Core 10 |
 | Database | PostgreSQL 18; `jsonb` for custom fields and dashboard layouts |
 | Frontend | React, TypeScript, Vite, shadcn/ui, installable as a PWA |
 | Sign-in | ASP.NET Core Identity with an HttpOnly cookie |
@@ -52,6 +52,8 @@ A Capacitor package of the same frontend is planned for Android in a later versi
 1. A module never reads or writes another module's tables. It calls that module's public operations.
 2. Only the Register module changes equipment data. Help desk and Inventory ask it to make a change.
 3. A module is created together with its first feature. There are no empty placeholders.
+4. Code inside a module is grouped by feature. An endpoint, its rules and its entity live side by side.
+5. Each module has its own database schema and its own migrations.
 
 ## Rules for data
 
