@@ -19,6 +19,10 @@ application skeleton and continuous integration.
 | [Roles and permissions](docs/requirements/roles.md) | Who can see and change what |
 | [Quality and security](docs/requirements/quality-and-security.md) | Accessibility, languages, performance, security |
 | [Later versions](docs/requirements/later-versions.md) | Help desk, stocktaking and AI; not being built yet |
+| [Architecture overview](docs/architecture/overview.md) | Modules, technology and rules |
+| [Deployment process](docs/architecture/deployment.md) | From a branch to production |
+| [Draft data model](docs/architecture/data-model.md) | Main records and relations |
+| [Demo life cycle](docs/architecture/demo-lifecycle.md) | From one click to automatic deletion |
 
 ## About this repository
 
