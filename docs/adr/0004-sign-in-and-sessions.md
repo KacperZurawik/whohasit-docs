@@ -17,8 +17,10 @@ of role must take effect at once. The security reference is OWASP ASVS 5.0, leve
 - The session is an encrypted cookie marked `HttpOnly`, `Secure` and `SameSite=Lax`. Scripts cannot read
   it. `Lax` lets a link from a QR label or an email open the application while signed in.
 - The keys that protect cookies are stored in the database, so a new container does not sign everyone out.
-- The cookie identifies the account only. The organisation, role and expiry time are read from the
-  database for each request.
+- The cookie identifies the account and one session only. The session, organisation, role and expiry time
+  are read from the database for each request.
+- Each sign-in creates a session record that lasts 14 days. Signing out deletes it, so a copied cookie
+  stops working too. Changing a password ends the other sessions, and resetting it ends all of them.
 - A guest gets a real account without an email address or password. Creating a demo account later adds
   them to the same account, so nothing has to be moved.
 
@@ -31,7 +33,7 @@ because the built-in check in .NET 10 covers forms, not JSON.
 
 - At least 8 characters. The interface recommends 15 or more.
 - No rules about capital letters, digits or symbols.
-- The 3,000 most common passwords are rejected.
+- The 5,000 most common passwords of at least 8 characters are rejected.
 - Changing a password requires the current one.
 
 ### Limits on attempts
@@ -55,7 +57,6 @@ it runs only on the developer's computer.
 ## Consequences
 
 - Taking away a role works immediately, at the cost of one small query per request.
-- Signing out on one device or resetting a password can end sessions on the server side.
 - The limits are kept in memory. They reset when the application restarts and would need shared storage if
   the application ran in several copies.
 - The Android application planned for later must also keep a cookie session.

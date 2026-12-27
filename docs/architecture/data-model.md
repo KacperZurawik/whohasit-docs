@@ -6,7 +6,8 @@ most columns. Each stage updates it to match what was built.
 ```mermaid
 erDiagram
     ORGANISATION ||--o{ MEMBER : has
-    USER_ACCOUNT |o--o{ MEMBER : "signs in as"
+    USER_ACCOUNT |o--o| MEMBER : "signs in as"
+    USER_ACCOUNT ||--o{ USER_SESSION : opens
     ORGANISATION ||--o{ ASSET_TYPE : defines
     ORGANISATION ||--o{ ASSET_STATUS : defines
     ASSET_TYPE ||--o{ CUSTOM_FIELD : describes
@@ -30,6 +31,11 @@ erDiagram
     USER_ACCOUNT {
         uuid Id PK
         text Email "empty for a guest"
+    }
+    USER_SESSION {
+        uuid Id PK "random"
+        uuid UserId FK
+        timestamptz ExpiresAt
     }
     MEMBER {
         uuid Id PK
@@ -110,8 +116,9 @@ erDiagram
 
 ## Notes
 
-- `USER_ACCOUNT` is the one record here without an `OrganisationId`, because sign-in happens before
-  the organisation is known. Access to an organisation comes from `MEMBER`.
+- `USER_ACCOUNT` and `USER_SESSION` have no `OrganisationId`, because sign-in happens before the
+  organisation is known. Access to an organisation comes from `MEMBER`.
+- In version 1 an account belongs to one organisation.
 - `MEMBER` is a person in an organisation. The account is optional, so equipment can be assigned to people
   who never sign in, such as the employees in the sample company.
 - `LabelId` differs from `Id`, so a lost label can be replaced without changing the equipment record.
