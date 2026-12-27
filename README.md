@@ -23,6 +23,9 @@ application skeleton and continuous integration.
 | [Deployment process](docs/architecture/deployment.md) | From a branch to production |
 | [Draft data model](docs/architecture/data-model.md) | Main records and relations |
 | [Demo life cycle](docs/architecture/demo-lifecycle.md) | From one click to automatic deletion |
+| [ADR 0001](docs/adr/0001-modular-monolith.md) | Build a modular monolith |
+| [ADR 0002](docs/adr/0002-postgresql-tenant-isolation.md) | Isolate organisations in PostgreSQL with two layers |
+| [ADR 0003](docs/adr/0003-demo-as-temporary-organisation.md) | Treat a demo as a temporary organisation |
 
 ## About this repository
 
