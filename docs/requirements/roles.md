@@ -1,0 +1,22 @@
+# Roles and permissions
+
+The server checks permissions on every operation. Hiding a button in the interface is a
+convenience, not a security measure.
+
+| Role | Access |
+| --- | --- |
+| Administrator | Everything in the organisation, including configuration, dictionaries, the global dashboard layout and organisation export |
+| IT technician | All equipment, all tickets, stocktaking, and a view of SLA data |
+| Support group member | The queue of their own group and equipment linked to its tickets. Sees the SLA deadline but cannot change it |
+| User | Their own equipment, tickets and requests, and acceptance of completed work |
+| Approver | The person named in a request, usually a line manager |
+
+Two of these are not account types:
+
+- **Support group member** describes membership of a group. Any account can belong to one.
+- **Approver** is a part someone plays in one specific request.
+
+Tickets, requests, support groups, SLA and stocktaking arrive in [later versions](later-versions.md).
+Version 1 uses the administrator, IT technician and user roles.
+
+All access is limited to the user's own organisation, whatever their role.

@@ -1,3 +1,29 @@
 # WhoHasIT documentation
 
-Documentation for WhoHasIT, a web application for managing IT equipment.
+**WhoHasIT** (read it as "who has it?") is a web application for managing IT equipment.
+It answers one question first: who has which device right now, and who had it before?
+A help desk and phone-based stocktaking are planned for later versions.
+
+This is a portfolio project. It is not a commercial product and has no paid plans.
+
+## Status
+
+Version 1 is in progress. The current stage is the foundation: repositories, documentation,
+application skeleton and continuous integration.
+
+## Contents
+
+| Section | What you will find |
+| --- | --- |
+| [Version 1 requirements](docs/requirements/version-1.md) | Equipment register, dashboard, import and export, demo |
+| [Roles and permissions](docs/requirements/roles.md) | Who can see and change what |
+| [Quality and security](docs/requirements/quality-and-security.md) | Accessibility, languages, performance, security |
+| [Later versions](docs/requirements/later-versions.md) | Help desk, stocktaking and AI; not being built yet |
+
+## About this repository
+
+This repository is the only source of project documentation. The application code is kept in
+a separate repository, which links here instead of holding copies.
+
+The documentation never contains secrets, server addresses, credentials, private source code
+or descriptions of unfixed vulnerabilities.
