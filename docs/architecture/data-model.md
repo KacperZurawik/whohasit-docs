@@ -8,6 +8,7 @@ erDiagram
     ORGANISATION ||--o{ MEMBER : has
     USER_ACCOUNT |o--o| MEMBER : "signs in as"
     USER_ACCOUNT ||--o{ USER_SESSION : opens
+    MEMBER ||--o{ MEMBER_CHANGE : "is changed in"
     ORGANISATION ||--o{ ASSET_TYPE : defines
     ORGANISATION ||--o{ ASSET_STATUS : defines
     ASSET_TYPE ||--o{ CUSTOM_FIELD : describes
@@ -43,6 +44,15 @@ erDiagram
         uuid UserId FK "empty for a person without an account"
         text DisplayName
         text Role
+    }
+    MEMBER_CHANGE {
+        uuid Id PK
+        uuid OrganisationId FK
+        uuid MemberId FK
+        uuid ChangedById FK
+        timestamptz ChangedAt
+        text PreviousDisplayName
+        text PreviousRole
     }
     ASSET_TYPE {
         uuid Id PK
