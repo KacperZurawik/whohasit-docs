@@ -43,6 +43,7 @@ because the built-in check in .NET 10 covers forms, not JSON.
 | Sign-in | 10 in 15 minutes | Network address and email together |
 | Sign-in | 50 in 1 hour | Network address |
 | Registration, password reset | 5 in 1 hour | Network address |
+| Starting a guest demo | 10 in 1 hour | Network address |
 
 These are starting values. An account is never locked for everyone, because that would let an attacker
 lock out its owner.

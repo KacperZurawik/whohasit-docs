@@ -24,6 +24,9 @@ stateDiagram-v2
 ## Rules
 
 - Resetting the data does not extend the expiry time.
+- A guest who leaves the demo cannot come back to it, because there is no password. The application warns
+  about this first.
+- A demo can have at most 500 people. Other limits come with the features they apply to.
 - When a guest creates an account, the seven days are counted from registration.
 - Deleting a demo account also deletes the user account and its email address.
 - An expired demo is closed to requests at once, even if the clean-up job has not removed it yet.

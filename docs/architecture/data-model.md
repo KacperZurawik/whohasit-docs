@@ -37,6 +37,7 @@ erDiagram
         uuid Id PK "random"
         uuid UserId FK
         timestamptz ExpiresAt
+        text ViewAs "role chosen in the role switcher, usually empty"
     }
     MEMBER {
         uuid Id PK
