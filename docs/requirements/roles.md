@@ -33,3 +33,12 @@ Version 1 uses the administrator, IT technician and user roles.
   [assignments](../architecture/data-model.md#open-questions).
 
 All access is limited to the user's own organisation, whatever their role.
+
+## Role switcher in a demo
+
+An administrator of a demo can view it as a user or a technician and switch back at any time.
+
+- The server applies the chosen role to every operation, so the switcher shows what that role can really do.
+- The choice belongs to one signed-in browser. The person's own role and its history do not change.
+- Only someone whose own role is administrator can use the switcher or reset the demo, so neither can be
+  used to gain permissions.
