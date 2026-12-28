@@ -34,6 +34,22 @@ The reference is OWASP ASVS 5.0, level 1.
 - Secrets are kept outside the repositories.
 - Continuous integration scans dependencies, secrets and licences.
 
+### Security headers
+
+Every answer of the application carries them, including errors.
+
+| Header | What it does |
+| --- | --- |
+| `Content-Security-Policy` | Allows scripts, styles, images and requests only from the application's own address. Blocks inline scripts and styles, and showing the application in a frame |
+| `Strict-Transport-Security` | Makes browsers use only HTTPS for a year. Sent when the public address uses HTTPS |
+| `X-Content-Type-Options` | Stops browsers from guessing file types |
+| `Referrer-Policy` | Does not tell other websites which page a visitor came from |
+| `Permissions-Policy` | Turns off the camera, microphone and location. A feature that needs one changes this |
+| `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy` | Keep other websites away from our windows and files |
+| `Cache-Control: no-store` | Keeps API data out of the browser cache |
+
+Browser tests fail if the policy blocks anything on our own pages.
+
 ## Data integrity
 
 - Changes are recorded as history instead of overwriting earlier values.

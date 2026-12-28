@@ -8,8 +8,8 @@ This is a portfolio project. It is not a commercial product and has no paid plan
 
 ## Status
 
-Version 1 is in progress. The foundation is ready. The current stage adds accounts, organisations,
-roles and the demo.
+Version 1 is in progress. The foundation, accounts, organisations, roles and the demo are ready.
+The next stage is the first deployment to a server.
 
 ## Contents
 
