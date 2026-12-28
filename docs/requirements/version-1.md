@@ -59,7 +59,7 @@ Nothing is saved to the register before confirmation.
 | --- | --- | --- |
 | Entry | One click | Email and password |
 | Data | Own copy of a sample company | Same as guest, plus import and full export |
-| Deletion | 24 hours after start | 7 days after registration, together with the account and email address |
+| Deletion | 24 hours after start | 7 days after confirming the address, together with the account and email address |
 
 - Registration always creates a demo account. Permanent organisations are not part of version 1.
 - The sample company includes employees who have no accounts. Real people cannot be invited by email.

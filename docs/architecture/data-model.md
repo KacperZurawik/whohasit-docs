@@ -28,10 +28,13 @@ erDiagram
         text Name
         text Kind "guest demo or account demo"
         timestamptz ExpiresAt
+        text Language "pl, en or de"
+        timestamptz ReminderSentAt "empty until the reminder"
     }
     USER_ACCOUNT {
         uuid Id PK
         text Email "empty for a guest"
+        boolean IsGuest "until an address is confirmed"
     }
     USER_SESSION {
         uuid Id PK "random"
