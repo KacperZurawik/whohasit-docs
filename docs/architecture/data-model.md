@@ -35,6 +35,8 @@ erDiagram
         uuid Id PK
         text Email "empty for a guest"
         boolean IsGuest "until an address is confirmed"
+        boolean TwoFactorEnabled
+        bigint LastCodeStep "period of the last used code"
     }
     USER_SESSION {
         uuid Id PK "random"

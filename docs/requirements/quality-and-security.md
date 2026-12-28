@@ -29,7 +29,7 @@ The reference is OWASP ASVS 5.0, level 1.
   permissions of a role.
 - Sign-in and registration attempts are rate limited.
 - The application has CSRF protection and security headers.
-- Two-factor authentication is optional for users and is ready before the first deployment to a server.
+- Two-factor authentication is optional for users. See [ADR 0004](../adr/0004-sign-in-and-sessions.md).
 - Import enforces size limits and protects against ZIP bombs and spreadsheet formulas.
 - Secrets are kept outside the repositories.
 - Continuous integration scans dependencies, secrets and licences.
