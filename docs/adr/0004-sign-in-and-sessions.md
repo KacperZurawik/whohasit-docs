@@ -42,18 +42,33 @@ because the built-in check in .NET 10 covers forms, not JSON.
 | --- | --- | --- |
 | Sign-in | 10 in 15 minutes | Network address and email together |
 | Sign-in | 50 in 1 hour | Network address |
+| Second-step code | 10 in 15 minutes | Account, in all networks together |
 | Registration, password reset | 5 in 1 hour | Network address |
 | Starting a guest demo | 10 in 1 hour | Network address |
 
-These are starting values. An account is never locked for everyone, because that would let an attacker
-lock out its owner.
+These are starting values. A wrong password never locks an account for everyone, because that would let
+an attacker lock out its owner. The limit on second-step codes does count the whole account, but only
+someone who already knows the password can reach it.
 
 Sign-in, registration and password reset give the same answer whether or not an email address is known.
 
 ### Two-factor authentication
 
-It is optional for users and must be ready before the application is first deployed to a server. Until then
-it runs only on the developer's computer.
+It is optional for users. The second step is a six-digit code from an authenticator app (TOTP) that changes
+every 30 seconds.
+
+- Turning it on needs the password and a first code, which proves that the app has the key. It ends the
+  other sessions and gives ten recovery codes for a lost phone. Each works once and they are shown once.
+- Turning it off needs the password and a code.
+- The previous and the next code are accepted too, because the clock of a phone can be a little off. A code
+  that was used, or an older one, is refused.
+- The key and the recovery codes are encrypted in the database.
+- Resetting the password does not turn it off. Someone who loses both the phone and the recovery codes loses
+  access, and the demo is deleted within seven days anyway.
+- A guest has no password, so the second step is available only after creating an account.
+
+The client sends the email address, password and code together. The server does not remember a half-finished
+sign-in, so there is no second kind of session to protect.
 
 ## Consequences
 
@@ -68,5 +83,9 @@ it runs only on the developer's computer.
   expires, so removing a role would not work at once.
 - **Roles stored in the cookie.** This saves a query, but an old role would stay active until the cookie is
   renewed.
+- **Codes in text messages or emails.** Text messages cost money and a phone number can be taken over. An email
+  code protects little, because the same mailbox can reset the password.
+- **Passkeys.** They also protect against fake websites, but need more work on every kind of device. They can be
+  added later next to the codes.
 - **An external identity provider.** It is powerful, but adds a service to run and does not fit guests who
   enter with one click.
