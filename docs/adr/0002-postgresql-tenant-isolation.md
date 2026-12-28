@@ -41,7 +41,8 @@ data, including with the EF Core filter turned off.
 
 - One mistake in application code is not enough to expose another organisation's data.
 - Every new business table needs an `OrganisationId` and a policy. A test will check that none is missing.
-- Background jobs must state which organisation they work for.
+- Background jobs must state which organisation they work for. To find the ones that need work, a job can switch
+  on a separate policy for its transaction. It allows reading the list of organisations and nothing else.
 - Sign-in runs before the organisation is known, so account tables need separate, narrow rules.
 - `OrganisationId` belongs at the start of most indexes, because every query filters by it.
 
