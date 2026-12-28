@@ -19,4 +19,17 @@ Two of these are not account types:
 Tickets, requests, support groups, SLA and stocktaking arrive in [later versions](later-versions.md).
 Version 1 uses the administrator, IT technician and user roles.
 
+## People in an organisation
+
+| Operation | Administrator | IT technician | User |
+| --- | --- | --- | --- |
+| See the list of people | Yes | Yes | No |
+| Add a person, change a name or role | Yes | No | No |
+
+- A technician sees the list because equipment is assigned to people.
+- Nobody can change their own role, so an organisation always keeps an administrator.
+- Every change keeps the previous name and role, together with who changed it and when.
+- People cannot be removed yet. That is decided together with
+  [assignments](../architecture/data-model.md#open-questions).
+
 All access is limited to the user's own organisation, whatever their role.
